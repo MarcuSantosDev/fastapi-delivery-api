@@ -10,3 +10,10 @@ class UserSchema(BaseModel):
 
   class Config:
     from_atributes = True # Passa a ser interpretado como um ORM
+
+class LoginSchema(BaseModel):
+  email:str
+  password:str
+
+  class Config:
+      from_atributes = True
