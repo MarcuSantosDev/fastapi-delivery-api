@@ -1,9 +1,9 @@
 from fastapi import APIRouter,Depends,HTTPException
-from models import User 
-from dependencies import get_session
+from models.user import User 
+from database.dependencies import get_session
 from sqlalchemy.orm import Session
 from main import bcrypt_context
-from schemas import UserSchema
+from schemas.user import UserSchema
 
 auth_router = APIRouter(prefix="/auth", tags = ["auth"])
 

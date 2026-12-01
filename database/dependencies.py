@@ -1,5 +1,5 @@
 from sqlalchemy.orm import sessionmaker
-from models import db
+from database.connection import db
 
 def get_session():
     try:
