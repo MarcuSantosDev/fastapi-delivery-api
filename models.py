@@ -18,12 +18,12 @@ class User(Base):
   active = Column("active", Boolean)
   admin = Column("admin", Boolean, default=False)
 
-  def __init__(self,name,email,password):
+  def __init__(self,name,email,password,active,admin):
     self.name = name 
     self.email = email  
     self.password = password  
-    self.active = False
-    self.admin = False
+    self.active = active
+    self.admin = admin
 
 class Order(Base):
   __tablename__ = "orders"

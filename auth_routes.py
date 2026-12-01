@@ -1,8 +1,9 @@
-from fastapi import APIRouter,Depends
+from fastapi import APIRouter,Depends,HTTPException
 from models import User 
 from dependencies import get_session
 from sqlalchemy.orm import Session
 from main import bcrypt_context
+from schemas import UserSchema
 
 auth_router = APIRouter(prefix="/auth", tags = ["auth"])
 
@@ -11,13 +12,13 @@ async def autenticar():
   return ""
 
 @auth_router.post("/register")
-async def register(email:str,password:str, name:str, session: Session = Depends(get_session)):
-   user = session.query(User).filter(User.email==email).first()
+async def register(user_schema:UserSchema , session: Session = Depends(get_session)):
+   user = session.query(User).filter(User.email==user_schema.email).first()
    if(user):
-     return {"mensagem": "já existe um usuário com esse email"}
+     raise HTTPException(status_code=400, detail="E-mail do usuário ja cadastrado")
    else:
-      hashed_password = bcrypt_context.hash(password)
-      new_user = User(name,email,hashed_password)
+      hashed_password = bcrypt_context.hash(user_schema.password)
+      new_user = User(user_schema.name,user_schema.email,hashed_password, user_schema.active, user_schema.admin)
       session.add(new_user)
       session.commit()
-      return {"mensagem": "usuário cadastrado com sucesso"}
+      return {"mensagem": f'"usuário cadastrado com sucesso {user_schema.email}"'}
