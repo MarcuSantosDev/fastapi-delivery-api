@@ -17,10 +17,10 @@ class EmailAlreadyRegisteredException(StandardException):
             error="Conflict"
         )
 
-class ResourceNotFoundException(StandardException):
+class UserNotFoundException(StandardException):
     def __init__(self):
         super().__init__(
-            message="E-mail já cadastrado",
+            message="usuário não encontrado",
             status_code=404,
             error="Conflict"
         )

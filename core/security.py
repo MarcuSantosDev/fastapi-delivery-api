@@ -1,7 +1,7 @@
 from fastapi import Depends, HTTPException
 from passlib.context import CryptContext
 from database.dependencies import get_session
-from exceptions.user_exceptions import InvalidCredentialsException, ResourceNotFoundException
+from exceptions.user_exceptions import InvalidCredentialsException, UserNotFoundException
 from models.user import User
 from core.config import SECRET_KEY,JWT_ALGORITHM,ACCESS_TOKEN_EXPIRE_MINUTES
 from jose import jwt,JWTError
@@ -16,7 +16,7 @@ bcrypt_context = CryptContext(
 )
 
 oauth2_scheme = OAuth2PasswordBearer(
-    tokenUrl="/auth/login"
+    tokenUrl="/auth/login-form"
 )
 
 # Autenticação
@@ -69,6 +69,6 @@ def verify_token(
     user = session.query(User).filter(User.id == int(user_id)).first()
 
     if not user:
-        raise ResourceNotFoundException()
+        raise UserNotFoundException()
 
     return user
