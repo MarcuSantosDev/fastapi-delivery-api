@@ -1,9 +1,12 @@
+from datetime import timedelta
+from os import access
+
 from fastapi import APIRouter,Depends 
 from models.user import User 
 from database.dependencies import get_session
 from sqlalchemy.orm import Session
 from schemas.user import UserSchema, LoginSchema
-from core.security import bcrypt_context,create_token,auth_user
+from core.security import bcrypt_context,create_token,auth_user, verify_token,oauth2_scheme
 from exceptions.user_exceptions import EmailAlreadyRegisteredException
 auth_router = APIRouter(prefix="/auth", tags = ["auth"])
 
@@ -26,6 +29,19 @@ async def register(user_schema:UserSchema , session: Session = Depends(get_sessi
 @auth_router.post("/login")
 async def login(login_schema:LoginSchema, session: Session = Depends(get_session)):
    user = auth_user(login_schema.email,login_schema.password,session)
-   encoded_token = create_token(user.id)
-   return {"access_token": encoded_token,
+   access_token = create_token(user.id)
+   refresh_token = create_token(user.id,token_expiration=timedelta(days=7))
+   return {"access_token": access_token,
+           "refresh_token": refresh_token,
            "token_type": "Bearer"}
+
+@auth_router.get("/refresh")
+async def use_refresh_token(
+    user: User = Depends(verify_token)
+):
+    access_token = create_token(user.id)
+
+    return {
+        "access_token": access_token,
+        "token_type": "Bearer"
+    }
