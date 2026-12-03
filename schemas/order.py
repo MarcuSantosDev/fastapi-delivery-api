@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
-class OrderSchemas(BaseModel):
+class OrderSchema(BaseModel):
   id_user:int
 
   class Config:

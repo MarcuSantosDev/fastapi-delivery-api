@@ -1,7 +1,7 @@
 from sqlalchemy import Column, String , Integer, Boolean, Float, ForeignKey
 from database.connection import Base
 
-class OrderItems(Base):
+class OrderItem(Base):
   __tablename__ = "order_items"
 
   id = Column(Integer, primary_key=True, autoincrement=True)

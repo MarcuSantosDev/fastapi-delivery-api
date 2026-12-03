@@ -1,8 +1,6 @@
 from sqlalchemy import Column, String , Integer, Boolean, Float, ForeignKey
 from database.connection import Base
 
- 
-
 # Criar as classes/tabelas
 class User(Base):
   __tablename__ = "users"
